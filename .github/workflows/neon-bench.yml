@@ -40,6 +40,9 @@ jobs:
   linux-x86:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    env:
+      RUST_TARGET_TRIPLE: x86_64-unknown-linux-gnu
+      LD_LIBRARY_PATH: ${{ github.workspace }}/target/native-deps/lib:${{ github.workspace }}/target/release
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/install-desktop-deps
