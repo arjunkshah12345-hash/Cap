@@ -21,7 +21,7 @@ jobs:
       - name: Tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y mesa-vulkan-drivers linux-tools-common linux-tools-$(uname -r) || sudo apt-get install -y mesa-vulkan-drivers linux-tools-generic
+          sudo apt-get install -y ffmpeg mesa-vulkan-drivers linux-tools-common linux-tools-$(uname -r) || sudo apt-get install -y ffmpeg mesa-vulkan-drivers linux-tools-generic
           sudo sysctl kernel.perf_event_paranoid=-1
           sudo sysctl kernel.kptr_restrict=0
           lscpu | head -12
