@@ -31,14 +31,16 @@ jobs:
         run: |
           PERF=$(ls /usr/lib/linux-tools/*/perf | head -1)
           $PERF record -F 499 -g -o perf-quick.data ./target/release/examples/export-benchmark-runner --duration 10 quick 2>&1 | tee run-quick.txt || true
-          $PERF report -i perf-quick.data --no-children --sort dso,symbol --stdio --percent-limit 0.5 2>/dev/null | grep -v '^$' | head -150 > report-quick-self.txt
-          $PERF report -i perf-quick.data --children --sort symbol --stdio -g none --percent-limit 2 2>/dev/null | grep -v '^$' | head -120 > report-quick-children.txt
+          $PERF report -i perf-quick.data --no-children -g none --sort dso,symbol --stdio --percent-limit 0.3 2>/dev/null | grep -v '^$' | head -90 > report-quick-self.txt
+          $PERF report -i perf-quick.data --children --sort symbol --stdio -g none --percent-limit 1 2>/dev/null | grep -E 'cap_|imagequant|gif' | head -80 > report-quick-children.txt
+          $PERF report -i perf-quick.data --no-children -g none --sort dso --stdio 2>/dev/null | grep -v '^$' | head -30 > report-quick-dso.txt
           cat report-quick-self.txt
       - name: Run gif
         run: |
           PERF=$(ls /usr/lib/linux-tools/*/perf | head -1)
           $PERF record -F 499 -g -o perf-gif.data ./target/release/examples/export-benchmark-runner --duration 10 gif-only 2>&1 | tee run-gif.txt || true
-          $PERF report -i perf-gif.data --no-children --sort dso,symbol --stdio --percent-limit 0.5 2>/dev/null | grep -v '^$' | head -150 > report-gif-self.txt
+          $PERF report -i perf-gif.data --no-children -g none --sort dso,symbol --stdio --percent-limit 0.3 2>/dev/null | grep -v '^$' | head -90 > report-gif-self.txt
+          $PERF report -i perf-gif.data --children --sort symbol --stdio -g none --percent-limit 1 2>/dev/null | grep -E 'cap_|imagequant|gif' | head -80 > report-gif-children.txt
           cat report-gif-self.txt
       - uses: actions/upload-artifact@v4
         if: always()
